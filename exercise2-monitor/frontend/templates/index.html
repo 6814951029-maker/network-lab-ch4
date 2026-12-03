@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Server Monitoring System</title>
+    <style>
+        .online { color: green; }
+        .offline { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Server Monitoring System</h1>
+    <table border="1">
+        <tr>
+            <th>Server</th>
+            <th>Status</th>
+        </tr>
+        {% for server, status in server_status.items() %}
+        <tr>
+            <td>{{ server }}</td>
+            <td class="{{ 'online' if status == 'Online' else 'offline' }}">{{ status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
